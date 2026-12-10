@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVault | Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a class="logo" href="#">
+            <span class="logo-mark">▶</span>
+            <span>CINEMA<span class="logo-light">VAULT</span></span>
+        </a>
+
+        <p class="side-label">MENU</p>
+        <nav class="side-nav">
+            <a href="#home" class="nav-link active">⌂ <span>Home</span></a>
+            <a href="#collection" class="nav-link">▣ <span>My Watchlist</span></a>
+            <a href="#collection" class="nav-link">◷ <span>Recently Added</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="side-promo">
+                <span class="promo-icon">✦</span>
+                <h3>Your own cinema.</h3>
+                <p>Save the movies you never want to forget.</p>
+            </div>
+            <p class="side-footer">CINEMAVAULT © 2026</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="home">
+
+        <header class="topbar">
+            <div>
+                <p class="top-greeting">WELCOME BACK</p>
+                <h2>Your movie space</h2>
+            </div>
+            <div class="top-actions">
+                <span class="online-dot"></span>
+                <span class="collection-text">MY COLLECTION</span>
+                <div class="avatar">M</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="hero-tag">✦ YOUR PERSONAL CINEMA</span>
+                <h1>Movies worth<br>remembering<span>.</span></h1>
+                <p>One place for every story you love<br>and every story yet to discover.</p>
+                <button class="primary-btn" id="openFormBtn">
+                    <span>＋</span> Add a movie
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="hero-play">▶</div>
+                <div class="hero-stamp">YOUR<br>FILM<br>UNIVERSE</div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total movies</span>
+                    <span class="stat-symbol">▣</span>
+                </div>
+                <h2 id="totalMovies">0</h2>
+                <small>IN YOUR COLLECTION</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Watched</span>
+                    <span class="stat-symbol">✓</span>
+                </div>
+                <h2 id="watchedMovies">0</h2>
+                <small>MOVIES COMPLETED</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>To watch</span>
+                    <span class="stat-symbol">◷</span>
+                </div>
+                <h2 id="pendingMovies">0</h2>
+                <small>WAITING FOR YOU</small>
+            </div>
+
+            <div class="stat-card progress-stat">
+                <div class="stat-top">
+                    <span>Your progress</span>
+                    <span class="stat-symbol">↗</span>
+                </div>
+                <h2 id="progressText">0%</h2>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <small>COLLECTION COMPLETED</small>
+            </div>
+        </section>
+
+        <section class="collection-section" id="collection">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">EXPLORE YOUR LIBRARY</p>
+                    <h2>My collection<span>.</span></h2>
+                </div>
+                <span class="movie-count" id="movieCount">0 MOVIES</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="searchInput" placeholder="Search your movies...">
+                </div>
+
+                <select id="sortSelect" class="sort-select">
+                    <option value="recent">Recently added</option>
+                    <option value="title">Title: A to Z</option>
+                    <option value="rating">Highest rating</option>
+                    <option value="year">Newest year</option>
+                </select>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All movies</button>
+                <button class="filter-btn" data-filter="to-watch">To watch</button>
+                <button class="filter-btn" data-filter="watched">Watched</button>
+            </div>
+
+            <div class="movie-grid" id="movieGrid"></div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🎬</div>
+                <h3>No movies found</h3>
+                <p>Try another search or add a new movie to your collection.</p>
+                <button class="primary-btn" id="emptyAddBtn">＋ Add your first movie</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>MADE FOR MOVIE LOVERS</span>
+            <span>CINEVAULT <b>●</b> 2026</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- ADD MOVIE MODAL -->
+<div class="modal-overlay" id="movieModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <p class="section-kicker">BUILD YOUR COLLECTION</p>
+                <h2>Add a movie</h2>
+            </div>
+            <button class="close-btn" id="closeModalBtn">×</button>
+        </div>
+
+        <form id="movieForm">
+            <label for="movieTitle">Movie title *</label>
+            <input type="text" id="movieTitle" placeholder="Enter movie name" required>
+
+            <div class="form-row">
+                <div>
+                    <label for="movieGenre">Genre *</label>
+                    <select id="movieGenre" required>
+                        <option value="">Select genre</option>
+                        <option>Action</option>
+                        <option>Adventure</option>
+                        <option>Comedy</option>
+                        <option>Drama</option>
+                        <option>Horror</option>
+                        <option>Romance</option>
+                        <option>Thriller</option>
+                        <option>Sci-Fi</option>
+                        <option>Animation</option>
+                        <option>Fantasy</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="movieYear">Release year *</label>
+                    <input type="number" id="movieYear" placeholder="2025" min="1888" max="2100" required>
+                </div>
+            </div>
+
+            <label for="movieRating">Your rating (1–10)</label>
+            <input type="number" id="movieRating" placeholder="e.g. 8.5" min="1" max="10" step="0.1">
+
+            <label for="moviePoster">Poster image URL</label>
+            <input type="url" id="moviePoster" placeholder="https://example.com/poster.jpg">
+
+            <label for="movieStatus">Watch status</label>
+            <select id="movieStatus">
+                <option value="to-watch">Want to watch</option>
+                <option value="watched">Already watched</option>
+            </select>
+
+            <button type="submit" class="primary-btn submit-btn">Save movie ↗</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- CUSTOM DELETE POPUP -->
+<div class="custom-overlay" id="deleteModal">
+    <div class="confirm-box">
+        <div class="confirm-icon">!</div>
+        <h2>Remove this movie?</h2>
+        <p>This movie will be removed from your collection.</p>
+
+        <div class="confirm-actions">
+            <button id="cancelDelete" class="cancel-btn">Keep Movie</button>
+            <button id="confirmDelete" class="remove-btn">Yes, Remove</button>
+        </div>
+    </div>
+</div>
+
+<!-- CUSTOM NOTIFICATION -->
+<div class="toast" id="toast">
+    <span class="toast-check">✓</span>
+    <span id="toastMessage">Movie added successfully!</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
